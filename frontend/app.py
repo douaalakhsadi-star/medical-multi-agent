@@ -3,13 +3,13 @@ import sys
 import os
 import datetime
 import uuid
-import requests
 
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer
 from reportlab.lib.styles import getSampleStyleSheet
 
 sys.path.append(os.path.abspath("."))
 
+from backend.app.graph import graph
 from backend.app.crud import save_consultation
 
 
@@ -76,11 +76,14 @@ if not st.session_state.authenticated:
 # -----------------------------------
 st.header("🧑‍⚕️ Informations Patient")
 
-patient_case = st.text_area("Décrivez les symptômes du patient", height=150)
+patient_case = st.text_area(
+    "Décrivez les symptômes du patient",
+    height=150
+)
 
 
 # -----------------------------------
-# LANCER CONSULTATION
+# CONSULTATION (MODE DIRECT - IMPORTANT)
 # -----------------------------------
 if st.button("🚀 Démarrer consultation"):
 
@@ -93,30 +96,20 @@ if st.button("🚀 Démarrer consultation"):
 
         with st.spinner("Analyse IA en cours..."):
 
-            try:
-                response = requests.post(
-                    "http://127.0.0.1:8000/consultation/start",
-                    json={"patient_case": patient_case}
-                )
+            result = graph.invoke({
+                "patient_case": patient_case,
+                "question_count": 0
+            })
 
-                if response.status_code != 200:
-                    st.error("Erreur API backend")
-                    st.stop()
+            st.session_state.consultation_result = result
 
-                result = response.json()
+            st.session_state.history.append({
+                "id": st.session_state.consultation_id,
+                "date": st.session_state.consultation_date,
+                "patient": patient_case[:30]
+            })
 
-                st.session_state.consultation_result = result
-
-                st.session_state.history.append({
-                    "id": st.session_state.consultation_id,
-                    "date": st.session_state.consultation_date,
-                    "patient": patient_case[:30]
-                })
-
-                st.success("Analyse terminée")
-
-            except Exception as e:
-                st.error(f"Erreur API : {e}")
+            st.success("Analyse terminée")
 
 
 # -----------------------------------
@@ -178,7 +171,7 @@ prescription = st.text_area("Ordonnance", value=st.session_state.prescription)
 
 
 # -----------------------------------
-# PDF
+# PDF GENERATION
 # -----------------------------------
 def generate_pdf(content):
     pdf_file = "rapport_medical.pdf"
@@ -223,7 +216,7 @@ DIAGNOSTIC:
 RECOMMANDATION:
 {result.get("interim_care", "")}
 
-DECISION:
+DECISION MÉDECIN:
 {physician_input}
 
 ORDONNANCE:
@@ -245,10 +238,14 @@ SIGNATURE:
 
     file_path = generate_pdf(final_report)
 
-    st.success("Rapport généré")
+    st.success("Rapport généré avec succès")
 
     with open(file_path, "rb") as f:
-        st.download_button("Télécharger PDF", f, file_name="rapport.pdf")
+        st.download_button(
+            "📄 Télécharger PDF",
+            data=f,
+            file_name="rapport_medical.pdf"
+        )
 
 
 # -----------------------------------
