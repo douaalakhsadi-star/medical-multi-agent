@@ -1,18 +1,27 @@
 from fastapi import FastAPI
 from pydantic import BaseModel
+<<<<<<< HEAD
 import uuid
+=======
+>>>>>>> 6b83e37a6afa868cf2beabfed5e791403453804d
 
 from backend.app.graph import graph
 
 app = FastAPI(title="Medical Multi-Agent System")
 
+<<<<<<< HEAD
 # -----------------------------------
 # MODELS
 # -----------------------------------
+=======
+
+#  Requête patient
+>>>>>>> 6b83e37a6afa868cf2beabfed5e791403453804d
 class PatientRequest(BaseModel):
     patient_case: str
 
 
+<<<<<<< HEAD
 class SessionResponse(BaseModel):
     thread_id: str
 
@@ -25,6 +34,9 @@ class ResumeRequest(BaseModel):
 # EXISTING ENDPOINTS (NE PAS TOUCHER)
 # -----------------------------------
 
+=======
+#  Démarrer consultation
+>>>>>>> 6b83e37a6afa868cf2beabfed5e791403453804d
 @app.post("/consultation/start")
 def start_consultation(request: PatientRequest):
 
@@ -36,6 +48,10 @@ def start_consultation(request: PatientRequest):
     return result
 
 
+<<<<<<< HEAD
+=======
+#  Rapport final
+>>>>>>> 6b83e37a6afa868cf2beabfed5e791403453804d
 @app.get("/report")
 def get_report():
 
@@ -46,6 +62,7 @@ def get_report():
 
     return {
         "report": result.get("final_report", "")
+<<<<<<< HEAD
     }
 
 
@@ -87,4 +104,6 @@ def get_thread_report(thread_id: str):
     return {
         "thread_id": thread_id,
         "report": "Rapport médical généré pour ce thread"
+=======
+>>>>>>> 6b83e37a6afa868cf2beabfed5e791403453804d
     }

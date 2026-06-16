@@ -192,6 +192,7 @@ wheels = [
 ]
 
 [[package]]
+<<<<<<< HEAD
 name = "greenlet"
 version = "3.5.1"
 source = { registry = "https://pypi.org/simple" }
@@ -231,6 +232,8 @@ wheels = [
 ]
 
 [[package]]
+=======
+>>>>>>> 6b83e37a6afa868cf2beabfed5e791403453804d
 name = "h11"
 version = "0.16.0"
 source = { registry = "https://pypi.org/simple" }
@@ -535,7 +538,10 @@ dependencies = [
     { name = "langchain-ollama" },
     { name = "langgraph" },
     { name = "pydantic" },
+<<<<<<< HEAD
     { name = "sqlalchemy" },
+=======
+>>>>>>> 6b83e37a6afa868cf2beabfed5e791403453804d
     { name = "streamlit" },
     { name = "uvicorn" },
 ]
@@ -547,7 +553,10 @@ requires-dist = [
     { name = "langchain-ollama", specifier = ">=1.1.0" },
     { name = "langgraph", specifier = ">=1.2.0" },
     { name = "pydantic", specifier = ">=2.13.4" },
+<<<<<<< HEAD
     { name = "sqlalchemy", specifier = ">=2.0.50" },
+=======
+>>>>>>> 6b83e37a6afa868cf2beabfed5e791403453804d
     { name = "streamlit", specifier = ">=1.57.0" },
     { name = "uvicorn", specifier = ">=0.47.0" },
 ]
@@ -967,6 +976,7 @@ wheels = [
 ]
 
 [[package]]
+<<<<<<< HEAD
 name = "sqlalchemy"
 version = "2.0.50"
 source = { registry = "https://pypi.org/simple" }
@@ -994,6 +1004,8 @@ wheels = [
 ]
 
 [[package]]
+=======
+>>>>>>> 6b83e37a6afa868cf2beabfed5e791403453804d
 name = "starlette"
 version = "1.0.0"
 source = { registry = "https://pypi.org/simple" }

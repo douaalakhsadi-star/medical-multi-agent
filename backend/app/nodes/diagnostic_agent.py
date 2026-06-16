@@ -1,5 +1,9 @@
 from backend.app.tools.patient_tools import get_question
+<<<<<<< HEAD
 from llm import llm
+=======
+from backend.app.llm import llm
+>>>>>>> 6b83e37a6afa868cf2beabfed5e791403453804d
 
 
 def diagnostic_agent(state):

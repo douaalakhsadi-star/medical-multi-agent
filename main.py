@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import sqlite3
 
 from agents import (
@@ -68,3 +69,11 @@ conn.commit()
 conn.close()
 
 print("\n✅ Consultation enregistrée avec succès.")
+=======
+def main():
+    print("Hello from medical-multi-agent!")
+
+
+if __name__ == "__main__":
+    main()
+>>>>>>> 6b83e37a6afa868cf2beabfed5e791403453804d
