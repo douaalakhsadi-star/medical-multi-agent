@@ -1,44 +1,34 @@
-<<<<<<< HEAD
-from typing import TypedDict, Literal, List
+from typing import TypedDict, List, Literal
+
 
 class MedicalState(TypedDict, total=False):
+
+    # input patient
     patient_case: str
 
+    # conversation / raisonnement IA
+    messages: List[str]
+
+    # questions (si ton graph en pose)
     questions: List[str]
     answers: List[str]
+
     question_count: int
 
+    # résultats IA
     diagnostic_summary: str
     interim_care: str
 
+    # validation médecin
     physician_treatment: str
+
+    # sortie finale
     final_report: str
 
+    # contrôle du flow LangGraph
     next: Literal[
         "diagnostic_agent",
         "physician_review",
         "report_agent",
         "FINISH"
     ]
-=======
-from typing_extensions import TypedDict
-from typing import List
-
-class MedicalState(TypedDict, total=False):
-
-    messages: List[str]
-
-    next: str
-
-    patient_case: str
-
-    question_count: int
-
-    diagnostic_summary: str
-
-    interim_care: str
-
-    physician_treatment: str
-
-    final_report: str
->>>>>>> 6b83e37a6afa868cf2beabfed5e791403453804d
